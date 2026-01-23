@@ -10,49 +10,49 @@
         "address": "2458 Maple Avenue, Suite 310, San Diego, CA 92103"
     },
     "about": {
+        "title": "About Us",
         "description": "We provide quality dental care in a comfortable, modern environment. Our experienced team combines advanced dental technology with compassionate care to help patients achieve healthy, confident smiles. We focus on prevention, education, and personalized treatment plans for patients of all ages.",
-        "years_experience": "18",
         "image": "https://images.unsplash.com/photo-1609207825181-52d3214556dd?w=800&q=80"
     },
     "services": [
         {
-            "name": "Dental Exam & Cleaning",
-            "description": "Full oral health evaluation including X-rays, professional cleaning, fluoride treatment, and oral cancer screening. Ideal for maintaining long-term dental health.",
-            "price": "$120"
+            "name": "Dental Exam & Cleaning"
         },
         {
-            "name": "Teeth Whitening",
-            "description": "Professional whitening treatment that safely removes stains and brightens teeth up to several shades in one visit.",
-            "price": "$450"
+            "name": "Teeth Whitening"
         },
         {
-            "name": "Dental Implants",
-            "description": "Permanent tooth replacement solution using titanium implants and custom crowns to restore function and aesthetics.",
-            "price": "$3,500+"
+            "name": "Dental Implants"
         },
         {
-            "name": "Dental Fillings",
-            "description": "Tooth-colored composite fillings used to repair cavities and restore natural tooth structure. Designed to blend seamlessly with your smile.",
-            "price": "$150-$320"
+            "name": "Dental Fillings"
         },
         {
-            "name": "Emergency Dental Care",
-            "description": "Same-day appointments for dental emergencies such as severe pain, broken teeth, infections, or trauma.",
-            "price": "$150 emergency exam"
+            "name": "Emergency Dental Care"
         }
     ],
-    "hours": {
-        "monday": "8:00 AM - 5:00 PM",
-        "tuesday": "8:00 AM - 5:00 PM",
-        "wednesday": "7:00 AM - 6:00 PM",
-        "thursday": "8:00 AM - 3:00 PM",
-        "friday": "8:00 AM - 3:00 PM",
-        "saturday": "Closed (Emergency only)",
-        "sunday": "Closed"
-    },
-    "social": {
-        "facebook": "https://www.facebook.com/brightsmiledentalcare",
-        "instagram": "https://www.instagram.com/brightsmiledentalcare",
-        "linkedin": "https://linkedin.com/company/brightsmiledentalcare"
+    "hours": [
+        {
+            "day(s)": "Monday - Thursday",
+            "time": "8:00 AM - 5:00 PM"
+        },
+        {
+            "day(s)": "Friday",
+            "time": "8:00 AM - 3:00 PM"
+        },
+        {
+            "day(s)": "Saturday",
+            "time": "Closed (Emergency only)"
+        },
+        {
+            "day(s)": "Sunday",
+            "time": "Closed"
+        }
+    ],
+    "policy": {
+        "website_address": "https://brightsmiledentalcare.com",
+        "business_name": "BrightSmile Dental Care",
+        "city_country": "San Diego, CA",
+        "email": "info@brightsmiledentalcare.com"
     }
 }

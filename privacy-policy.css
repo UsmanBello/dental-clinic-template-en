@@ -1,0 +1,57 @@
+/* Privacy Policy Styles */
+.privacy-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.privacy-content {
+    line-height: 1.8;
+    color: var(--muted-foreground);
+}
+
+.privacy-last-updated {
+    margin-bottom: 1.5rem;
+    font-size: 1.125rem;
+}
+
+.privacy-last-updated strong {
+    color: var(--foreground);
+}
+
+.privacy-section {
+    margin-bottom: 2rem;
+}
+
+.privacy-section-title {
+    color: var(--foreground);
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    margin-top: 2rem;
+}
+
+.privacy-section p {
+    margin-bottom: 1rem;
+}
+
+.privacy-section ul {
+    margin-left: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.privacy-section li {
+    margin-bottom: 0.5rem;
+}
+
+.privacy-link {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.privacy-link:hover {
+    text-decoration: underline;
+}
+
+.privacy-title {
+    margin-bottom: 2rem;
+}

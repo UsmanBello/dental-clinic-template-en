@@ -1,0 +1,99 @@
+// Privacy Policy JavaScript
+
+// Extract city and country from address
+function extractCityCountry(address) {
+    if (!address) return '';
+    const parts = address.split(',');
+    if (parts.length >= 3) {
+        const city = parts[parts.length - 2]?.trim() || '';
+        const stateZip = parts[parts.length - 1]?.trim() || '';
+        const stateCountry = stateZip.split(' ')[0] || '';
+        return city && stateCountry ? `${city}/${stateCountry}` : address;
+    }
+    return address;
+}
+
+// Populate privacy policy placeholders
+function populatePrivacyPolicy(data) {
+    // Use policy data if available, otherwise fallback to other data sources
+    const placeholders = {
+        '[adres strony]': data.policy?.website_address || (typeof window !== 'undefined' && window.location ? window.location.origin : '[adres strony]'),
+        '[nazwa firmy / imię i nazwisko]': data.policy?.business_name || data.hero.business_name || '[nazwa firmy / imię i nazwisko]',
+        '[miasto/kraj]': data.policy?.city_country || extractCityCountry(data.contact.address) || '[miasto/kraj]',
+        '[adres e-mail]': data.policy?.email || data.contact.email || '[adres e-mail]'
+    };
+
+    // Replace all placeholders in the privacy content
+    const privacyContent = document.getElementById('privacy-content');
+    if (privacyContent) {
+        let content = privacyContent.innerHTML;
+        Object.keys(placeholders).forEach(placeholder => {
+            const regex = new RegExp(placeholder.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g');
+            content = content.replace(regex, placeholders[placeholder]);
+        });
+        privacyContent.innerHTML = content;
+    }
+}
+
+// Initialize privacy page
+async function initPrivacyPage() {
+    try {
+        // Wait a bit for app.js to load if it's being loaded
+        await new Promise(resolve => setTimeout(resolve, 100));
+        
+        // Fetch data (using the same fetchData function from app.js if available)
+        let data;
+        if (typeof fetchData === 'function') {
+            data = await fetchData();
+        } else {
+            // Fallback: fetch from mock API
+            try {
+                const response = await fetch('mock-api.json');
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                data = await response.json();
+            } catch (error) {
+                console.error('Error fetching mock data:', error);
+                // Use fallback data structure
+                data = {
+                    hero: { business_name: 'Business Name' },
+                    contact: { email: '', address: '' },
+                    policy: {
+                        website_address: window.location?.origin || '',
+                        business_name: 'Business Name',
+                        city_country: '',
+                        email: ''
+                    }
+                };
+            }
+        }
+
+        // Populate navigation
+        const navBusinessNameEl = document.getElementById('nav-business-name');
+        const footerBusinessNameEl = document.getElementById('footer-business-name');
+        const yearEl = document.getElementById('footer-year');
+
+        if (navBusinessNameEl && data.hero) navBusinessNameEl.textContent = data.hero.business_name || 'Business Name';
+        if (footerBusinessNameEl && data.hero) footerBusinessNameEl.textContent = data.hero.business_name || 'Business Name';
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+        // Populate privacy policy
+        populatePrivacyPolicy(data);
+
+        // Initialize mobile menu if function exists
+        if (typeof initMobileMenu === 'function') {
+            initMobileMenu();
+        }
+    } catch (error) {
+        console.error('Error initializing privacy page:', error);
+        // Don't show error message, just log it - the page should still display
+    }
+}
+
+// Run when DOM is ready
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initPrivacyPage);
+} else {
+    initPrivacyPage();
+}

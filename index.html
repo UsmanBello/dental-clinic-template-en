@@ -11,17 +11,6 @@
 <body>
     <!-- Navigation -->
     <header class="site-header">
-        <!-- Top Bar -->
-        <div class="topbar">
-            <div class="container topbar-inner">
-                <div class="topbar-left">
-                    <a id="topbar-phone" href="#" class="topbar-link">Loading...</a>
-                    <span class="topbar-sep">•</span>
-                    <span id="topbar-address" class="topbar-text">Loading...</span>
-                </div>
-            </div>
-        </div>
-
         <!-- Main Navigation -->
         <nav class="main-nav">
             <div class="container nav-inner">
@@ -36,9 +25,8 @@
                     <a href="#hero" class="nav-link">Home</a>
                     <a href="#about" class="nav-link">About</a>
                     <a href="#services" class="nav-link">Services</a>
-                    <a href="#hours" class="nav-link">Hours</a>
                     <a href="#contact" class="nav-link">Contact</a>
-                    <a href="#contact" class="btn btn-primary btn-nav">Book Appointment</a>
+                    <a href="#contact" class="btn btn-primary btn-nav">Call Us</a>
                 </div>
 
                 <!-- Mobile Menu Button -->
@@ -54,9 +42,8 @@
                 <a href="#hero" class="nav-link-mobile">Home</a>
                 <a href="#about" class="nav-link-mobile">About</a>
                 <a href="#services" class="nav-link-mobile">Services</a>
-                <a href="#hours" class="nav-link-mobile">Hours</a>
                 <a href="#contact" class="nav-link-mobile">Contact</a>
-                <a href="#contact" class="btn btn-primary btn-nav-mobile">Book Appointment</a>
+                <a href="#contact" class="btn btn-primary btn-nav-mobile">Call Us</a>
             </div>
         </nav>
     </header>
@@ -67,19 +54,19 @@
         <div class="hero-content">
             <h1 id="hero-business-name" class="hero-title">Loading...</h1>
             <p id="hero-tagline" class="hero-subtitle">Loading...</p>
-            <a href="#contact" class="btn btn-primary">Book Appointment</a>
+            <a href="#contact" class="btn btn-primary">Call Us</a>
         </div>
     </section>
 
     <!-- About Section -->
-    <section id="about" class="section">
+    <section id="about" class="section section-alt">
         <div class="container">
             <div class="about-grid">
                 <div class="about-image-wrapper">
                     <img id="about-image" src="" alt="Dental clinic" class="about-image">
                 </div>
                 <div class="about-content">
-                    <h2 class="section-title-about">About Us</h2>
+                    <h2 id="about-title" class="section-title-about">Loading...</h2>
                     <p id="about-description" class="about-text">Loading...</p>
                 </div>
             </div>
@@ -87,22 +74,12 @@
     </section>
 
     <!-- Services Section -->
-    <section id="services" class="section section-alt">
+    <section id="services" class="section">
         <div class="container">
             <h2 class="section-title-about">Our Services</h2>
-            <div id="services-grid" class="services-grid">
+            <ul id="services-list" class="services-list">
                 <!-- Services will be populated by JavaScript -->
-            </div>
-        </div>
-    </section>
-
-    <!-- Hours Section -->
-    <section id="hours" class="section">
-        <div class="container">
-            <h2 class="section-title-about">Office Hours</h2>
-            <div id="hours-list" class="hours-list">
-                <!-- Hours will be populated by JavaScript -->
-            </div>
+            </ul>
         </div>
     </section>
 
@@ -129,9 +106,9 @@
                     </div>
                 </div>
                 <div class="contact-card">
-                    <h3 class="contact-card-title">Follow Us</h3>
-                    <div id="social-links" class="social-links">
-                        <!-- Social links will be populated by JavaScript -->
+                    <h3 class="contact-card-title">Office Hours</h3>
+                    <div id="contact-hours" class="contact-hours">
+                        <!-- Hours will be populated by JavaScript -->
                     </div>
                 </div>
             </div>
@@ -145,9 +122,7 @@
                 <p class="footer-text">
                     <span id="footer-business-name">Business Name</span> &copy; <span id="footer-year"></span>
                 </p>
-                <div id="footer-social" class="footer-social">
-                    <!-- Footer social links will be populated by JavaScript -->
-                </div>
+                <a href="privacy.html" class="footer-link">Privacy Policy</a>
             </div>
         </div>
     </footer>
