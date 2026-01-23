@@ -1,0 +1,58 @@
+{
+    "hero": {
+        "business_name": "BrightSmile Dental Care",
+        "tagline": "Modern Dentistry for Confident Smiles",
+        "hero_image": "https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1920&q=80"
+    },
+    "contact": {
+        "phone": "(555) 347-8921",
+        "email": "info@brightsmiledentalcare.com",
+        "address": "2458 Maple Avenue, Suite 310, San Diego, CA 92103"
+    },
+    "about": {
+        "description": "We provide quality dental care in a comfortable, modern environment. Our experienced team combines advanced dental technology with compassionate care to help patients achieve healthy, confident smiles. We focus on prevention, education, and personalized treatment plans for patients of all ages.",
+        "years_experience": "18",
+        "image": "https://images.unsplash.com/photo-1609207825181-52d3214556dd?w=800&q=80"
+    },
+    "services": [
+        {
+            "name": "Dental Exam & Cleaning",
+            "description": "Full oral health evaluation including X-rays, professional cleaning, fluoride treatment, and oral cancer screening. Ideal for maintaining long-term dental health.",
+            "price": "$120"
+        },
+        {
+            "name": "Teeth Whitening",
+            "description": "Professional whitening treatment that safely removes stains and brightens teeth up to several shades in one visit.",
+            "price": "$450"
+        },
+        {
+            "name": "Dental Implants",
+            "description": "Permanent tooth replacement solution using titanium implants and custom crowns to restore function and aesthetics.",
+            "price": "$3,500+"
+        },
+        {
+            "name": "Dental Fillings",
+            "description": "Tooth-colored composite fillings used to repair cavities and restore natural tooth structure. Designed to blend seamlessly with your smile.",
+            "price": "$150-$320"
+        },
+        {
+            "name": "Emergency Dental Care",
+            "description": "Same-day appointments for dental emergencies such as severe pain, broken teeth, infections, or trauma.",
+            "price": "$150 emergency exam"
+        }
+    ],
+    "hours": {
+        "monday": "8:00 AM - 5:00 PM",
+        "tuesday": "8:00 AM - 5:00 PM",
+        "wednesday": "7:00 AM - 6:00 PM",
+        "thursday": "8:00 AM - 3:00 PM",
+        "friday": "8:00 AM - 3:00 PM",
+        "saturday": "Closed (Emergency only)",
+        "sunday": "Closed"
+    },
+    "social": {
+        "facebook": "https://www.facebook.com/brightsmiledentalcare",
+        "instagram": "https://www.instagram.com/brightsmiledentalcare",
+        "linkedin": "https://linkedin.com/company/brightsmiledentalcare"
+    }
+}
