@@ -1,4 +1,6 @@
 // API Configuration
+// Supported languages (ISO 639-1): 'en' (English), 'pl' (Polish)
+const LANG = 'pl';
 const API_BASE_URL = 'https://spreadsheet-cms-service-v2-99965753e5fb.herokuapp.com/api/dental-client/brightsmile'; // Will be set when backend is ready
 const USE_MOCK_DATA = false; // Set to false when ready to use real API
 // Mock API response (for testing)
