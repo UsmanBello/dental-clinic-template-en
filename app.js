@@ -1,6 +1,40 @@
 // API Configuration
 // Supported languages (ISO 639-1): 'en' (English), 'pl' (Polish)
 const LANG = 'pl';
+
+// Simple UI translations for hardcoded labels & messages
+const TRANSLATIONS = {
+    en: {
+        navHome: 'Home',
+        navAbout: 'About',
+        navServices: 'Services',
+        navContact: 'Contact',
+        navCall: 'Call Us',
+        contactGetInTouch: 'Get in Touch',
+        footerPrivacy: 'Privacy Policy',
+        aboutImageAlt: 'Dental clinic',
+        errorTitle: 'Error loading content',
+        errorMessage: 'Please refresh the page or contact us directly.',
+        pageTitleMain: 'Dental Clinic',
+        pageTitlePrivacy: 'Privacy Policy - Dental Clinic',
+        brandPlaceholder: 'Business Name',
+    },
+    pl: {
+        navHome: 'Strona główna',
+        navAbout: 'O nas',
+        navServices: 'Usługi',
+        navContact: 'Kontakt',
+        navCall: 'Zadzwoń',
+        contactGetInTouch: 'Skontaktuj się z nami',
+        footerPrivacy: 'Polityka prywatności',
+        aboutImageAlt: 'Klinika stomatologiczna',
+        errorTitle: 'Błąd ładowania treści',
+        errorMessage: 'Odśwież stronę lub skontaktuj się z nami bezpośrednio.',
+        pageTitleMain: 'Klinika stomatologiczna',
+        pageTitlePrivacy: 'Polityka prywatności - Klinika stomatologiczna',
+        brandPlaceholder: 'Nazwa firmy',
+    }
+};
 const API_BASE_URL = 'https://spreadsheet-cms-service-v2-99965753e5fb.herokuapp.com/api/dental-client/brightsmile'; // Will be set when backend is ready
 const USE_MOCK_DATA = false; // Set to false when ready to use real API
 // Mock API response (for testing)
@@ -99,6 +133,66 @@ function populateNavigation(data) {
     }
 }
 
+// Apply language-specific labels for navigation, CTAs, etc.
+function applyStaticTranslations() {
+    const lang = (typeof LANG === 'string' ? LANG.toLowerCase() : 'pl');
+    const t = TRANSLATIONS[lang] || TRANSLATIONS.pl;
+
+    // Desktop nav links
+    const navHome = document.getElementById('nav-link-home');
+    const navAbout = document.getElementById('nav-link-about');
+    const navServices = document.getElementById('nav-link-services');
+    const navContact = document.getElementById('nav-link-contact');
+    const navBtnCall = document.getElementById('nav-btn-call');
+
+    if (navHome) navHome.textContent = t.navHome;
+    if (navAbout) navAbout.textContent = t.navAbout;
+    if (navServices) navServices.textContent = t.navServices;
+    if (navContact) navContact.textContent = t.navContact;
+    if (navBtnCall) navBtnCall.textContent = t.navCall;
+
+    // Mobile nav links
+    const navHomeMobile = document.getElementById('nav-link-home-mobile');
+    const navAboutMobile = document.getElementById('nav-link-about-mobile');
+    const navServicesMobile = document.getElementById('nav-link-services-mobile');
+    const navContactMobile = document.getElementById('nav-link-contact-mobile');
+    const navBtnCallMobile = document.getElementById('nav-btn-call-mobile');
+
+    if (navHomeMobile) navHomeMobile.textContent = t.navHome;
+    if (navAboutMobile) navAboutMobile.textContent = t.navAbout;
+    if (navServicesMobile) navServicesMobile.textContent = t.navServices;
+    if (navContactMobile) navContactMobile.textContent = t.navContact;
+    if (navBtnCallMobile) navBtnCallMobile.textContent = t.navCall;
+
+    // Hero CTA
+    const heroCta = document.getElementById('hero-cta');
+    if (heroCta) heroCta.textContent = t.navCall;
+
+    // Contact card subheading
+    const contactSubheading = document.querySelector('.contact-card-title');
+    if (contactSubheading) {
+        contactSubheading.textContent = t.contactGetInTouch;
+    }
+
+    // Footer privacy link (only on main page; privacy page already localized)
+    const footerPrivacyLink = document.querySelector('.footer-link[href="privacy.html"]');
+    if (footerPrivacyLink) {
+        footerPrivacyLink.textContent = t.footerPrivacy;
+    }
+
+    // Document title (main vs privacy page)
+    const isPrivacyPage = window.location.pathname.includes('privacy.html') ||
+        document.querySelector('#privacy-section-pl') ||
+        document.querySelector('#privacy-section-en');
+    if (isPrivacyPage) {
+        if (t.pageTitlePrivacy) {
+            document.title = t.pageTitlePrivacy;
+        }
+    } else if (t.pageTitleMain) {
+        document.title = t.pageTitleMain;
+    }
+}
+
 // Populate Hero Section
 function populateHero(data) {
     const hero = data.hero;
@@ -126,7 +220,9 @@ function populateAbout(data) {
     titleEl.textContent = about.title;
     descriptionEl.textContent = about.description;
     imageEl.src = about.image;
-    imageEl.alt = 'Dental clinic';
+    const lang = (typeof LANG === 'string' ? LANG.toLowerCase() : 'pl');
+    const t = TRANSLATIONS[lang] || TRANSLATIONS.pl;
+    imageEl.alt = t.aboutImageAlt;
 }
 
 // Populate Services Section
@@ -229,15 +325,20 @@ async function init() {
         populateContactHours(data);
         populateFooter(data);
 
+        // Apply language-specific UI labels
+        applyStaticTranslations();
+
         // Initialize mobile menu
         initMobileMenu();
     } catch (error) {
         console.error('Error initializing page:', error);
-        // Show error message to user
+        // Show localized error message to user
+        const lang = (typeof LANG === 'string' ? LANG.toLowerCase() : 'pl');
+        const t = TRANSLATIONS[lang] || TRANSLATIONS.pl;
         document.body.innerHTML = `
       <div style="padding: 40px; text-align: center;">
-        <h1>Error loading content</h1>
-        <p>Please refresh the page or contact us directly.</p>
+        <h1>${t.errorTitle}</h1>
+        <p>${t.errorMessage}</p>
       </div>
     `;
     }

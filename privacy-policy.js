@@ -59,13 +59,19 @@ async function initPrivacyPage() {
                 data = await response.json();
             } catch (error) {
                 console.error('Error fetching mock data:', error);
-                // Use fallback data structure
+                // Use fallback data structure, localized placeholder name
+                const lang = (typeof LANG === 'string' ? LANG.toLowerCase() : 'pl');
+                const t = (typeof TRANSLATIONS === 'object' && TRANSLATIONS[lang])
+                    ? TRANSLATIONS[lang]
+                    : { brandPlaceholder: 'Business Name' };
+                const brandPlaceholder = t.brandPlaceholder || 'Business Name';
+
                 data = {
-                    hero: { business_name: 'Business Name' },
+                    hero: { business_name: brandPlaceholder },
                     contact: { email: '', address: '' },
                     policy: {
                         website_address: window.location?.origin || '',
-                        business_name: 'Business Name',
+                        business_name: brandPlaceholder,
                         city_country: '',
                         email: ''
                     }
@@ -78,9 +84,20 @@ async function initPrivacyPage() {
         const footerBusinessNameEl = document.getElementById('footer-business-name');
         const yearEl = document.getElementById('footer-year');
 
-        if (navBusinessNameEl && data.hero) navBusinessNameEl.textContent = data.hero.business_name || 'Business Name';
-        if (footerBusinessNameEl && data.hero) footerBusinessNameEl.textContent = data.hero.business_name || 'Business Name';
+        const langForFallback = (typeof LANG === 'string' ? LANG.toLowerCase() : 'pl');
+        const tForFallback = (typeof TRANSLATIONS === 'object' && TRANSLATIONS[langForFallback])
+            ? TRANSLATIONS[langForFallback]
+            : { brandPlaceholder: 'Business Name' };
+        const brandPlaceholderFallback = tForFallback.brandPlaceholder || 'Business Name';
+
+        if (navBusinessNameEl && data.hero) navBusinessNameEl.textContent = data.hero.business_name || brandPlaceholderFallback;
+        if (footerBusinessNameEl && data.hero) footerBusinessNameEl.textContent = data.hero.business_name || brandPlaceholderFallback;
         if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+        // Apply language-specific labels for nav/CTAs on the privacy page as well
+        if (typeof applyStaticTranslations === 'function') {
+            applyStaticTranslations();
+        }
 
         // Toggle privacy sections based on global LANG ('pl' | 'en')
         const lang = (typeof LANG === 'string' ? LANG.toLowerCase() : 'pl');
