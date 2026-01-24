@@ -5,6 +5,7 @@
         "hero_image": "https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1920&q=80"
     },
     "contact": {
+        "title": "Contact Us",
         "phone": "(555) 347-8921",
         "email": "info@brightsmiledentalcare.com",
         "address": "2458 Maple Avenue, Suite 310, San Diego, CA 92103"
@@ -14,31 +15,37 @@
         "description": "We provide quality dental care in a comfortable, modern environment. Our experienced team combines advanced dental technology with compassionate care to help patients achieve healthy, confident smiles. We focus on prevention, education, and personalized treatment plans for patients of all ages.",
         "image": "https://images.unsplash.com/photo-1609207825181-52d3214556dd?w=800&q=80"
     },
-    "services": [
-        "Dental Exam & Cleaning",
-        "Teeth Whitening",
-        "Dental Implants",
-        "Dental Fillings",
-        "Emergency Dental Care"
-    ],
-    "hours": [
-        {
-            "days": "Monday - Thursday",
-            "time": "8:00 AM - 5:00 PM"
-        },
-        {
-            "days": "Friday",
-            "time": "8:00 AM - 3:00 PM"
-        },
-        {
-            "days": "Saturday",
-            "time": "Closed (Emergency only)"
-        },
-        {
-            "days": "Sunday",
-            "time": "Closed"
-        }
-    ],
+    "services": {
+        "title": "Our Services",
+        "items": [
+            "Dental Exam & Cleaning",
+            "Teeth Whitening",
+            "Dental Implants",
+            "Dental Fillings",
+            "Emergency Dental Care"
+        ]
+    },
+    "hours": {
+        "title": "Office Hours",
+        "items": [
+            {
+                "days": "Monday - Thursday",
+                "time": "8:00 AM - 5:00 PM"
+            },
+            {
+                "days": "Friday",
+                "time": "8:00 AM - 3:00 PM"
+            },
+            {
+                "days": "Saturday",
+                "time": "Closed (Emergency only)"
+            },
+            {
+                "days": "Sunday",
+                "time": "Closed"
+            }
+        ]
+    },
     "policy": {
         "website_address": "https://brightsmiledentalcare.com",
         "business_name": "BrightSmile Dental Care",

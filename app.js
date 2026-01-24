@@ -1,7 +1,6 @@
 // API Configuration
 const API_BASE_URL = 'https://spreadsheet-cms-service-v2-99965753e5fb.herokuapp.com/api/dental-client/brightsmile'; // Will be set when backend is ready
 const USE_MOCK_DATA = false; // Set to false when ready to use real API
-
 // Mock API response (for testing)
 const mockApiResponse = {
     hero: {
@@ -10,6 +9,7 @@ const mockApiResponse = {
         hero_image: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1920&q=80"
     },
     contact: {
+        title: "Contact Us",
         phone: "(555) 347-8921",
         email: "info@brightsmiledentalcare.com",
         address: "2458 Maple Avenue, Suite 310, San Diego, CA 92103"
@@ -19,31 +19,37 @@ const mockApiResponse = {
         description: "We provide quality dental care in a comfortable, modern environment. Our experienced team combines advanced dental technology with compassionate care to help patients achieve healthy, confident smiles. We focus on prevention, education, and personalized treatment plans for patients of all ages.",
         image: "https://images.unsplash.com/photo-1609207825181-52d3214556dd?w=800&q=80"
     },
-    services: [
-        "Dental Exam & Cleaning",
-        "Teeth Whitening",
-        "Dental Implants",
-        "Dental Fillings",
-        "Emergency Dental Care"
-    ],
-    hours: [
-        {
-            days: "Monday - Thursday",
-            time: "8:00 AM - 5:00 PM"
-        },
-        {
-            days: "Friday",
-            time: "8:00 AM - 3:00 PM"
-        },
-        {
-            days: "Saturday",
-            time: "Closed (Emergency only)"
-        },
-        {
-            days: "Sunday",
-            time: "Closed"
-        }
-    ],
+    services: {
+        title: "Our Services",
+        items: [
+            "Dental Exam & Cleaning",
+            "Teeth Whitening",
+            "Dental Implants",
+            "Dental Fillings",
+            "Emergency Dental Care"
+        ]
+    },
+    hours: {
+        title: "Office Hours",
+        items: [
+            {
+                days: "Monday - Thursday",
+                time: "8:00 AM - 5:00 PM"
+            },
+            {
+                days: "Friday",
+                time: "8:00 AM - 3:00 PM"
+            },
+            {
+                days: "Saturday",
+                time: "Closed (Emergency only)"
+            },
+            {
+                days: "Sunday",
+                time: "Closed"
+            }
+        ]
+    },
     policy: {
         website_address: "https://brightsmiledentalcare.com",
         business_name: "BrightSmile Dental Care",
@@ -123,20 +129,30 @@ function populateAbout(data) {
 
 // Populate Services Section
 function populateServices(data) {
-    const services = data.services;
+    const servicesSection = data.services;
+    const servicesTitleEl = document.getElementById('services-title');
     const servicesList = document.getElementById('services-list');
 
-    servicesList.innerHTML = services.map(service => `
+    if (servicesTitleEl && servicesSection.title) {
+        servicesTitleEl.textContent = servicesSection.title;
+    }
+
+    servicesList.innerHTML = servicesSection.items.map(service => `
     <li class="service-item">${service}</li>
   `).join('');
 }
 
 // Populate Contact Hours
 function populateContactHours(data) {
-    const hours = data.hours;
+    const hoursSection = data.hours;
+    const hoursTitleEl = document.getElementById('hours-title');
     const contactHours = document.getElementById('contact-hours');
 
-    contactHours.innerHTML = hours.map(hour => `
+    if (hoursTitleEl && hoursSection.title) {
+        hoursTitleEl.textContent = hoursSection.title;
+    }
+
+    contactHours.innerHTML = hoursSection.items.map(hour => `
       <div class="contact-hours-item">
         <span class="contact-hours-day">${hour.days}</span>
         <span class="contact-hours-time">${hour.time}</span>
@@ -147,9 +163,14 @@ function populateContactHours(data) {
 // Populate Contact Section
 function populateContact(data) {
     const contact = data.contact;
+    const contactTitleEl = document.getElementById('contact-title');
     const phoneEl = document.getElementById('contact-phone');
     const emailEl = document.getElementById('contact-email');
     const addressEl = document.getElementById('contact-address');
+
+    if (contactTitleEl && contact.title) {
+        contactTitleEl.textContent = contact.title;
+    }
 
     phoneEl.href = formatPhoneLink(contact.phone);
     phoneEl.textContent = contact.phone;
