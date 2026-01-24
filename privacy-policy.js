@@ -30,10 +30,12 @@ function populatePrivacyPolicy(data) {
     };
 
     Object.keys(mapping).forEach(selector => {
-        const el = document.querySelector(selector);
-        if (el && mapping[selector]) {
-            el.textContent = mapping[selector];
-        }
+        const elements = document.querySelectorAll(selector);
+        elements.forEach(el => {
+            if (mapping[selector]) {
+                el.textContent = mapping[selector];
+            }
+        });
     });
 }
 
@@ -79,6 +81,21 @@ async function initPrivacyPage() {
         if (navBusinessNameEl && data.hero) navBusinessNameEl.textContent = data.hero.business_name || 'Business Name';
         if (footerBusinessNameEl && data.hero) footerBusinessNameEl.textContent = data.hero.business_name || 'Business Name';
         if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+        // Toggle privacy sections based on global LANG ('pl' | 'en')
+        const lang = (typeof LANG === 'string' ? LANG.toLowerCase() : 'pl');
+        const sectionPl = document.getElementById('privacy-section-pl');
+        const sectionEn = document.getElementById('privacy-section-en');
+
+        if (sectionPl && sectionEn) {
+            if (lang === 'en') {
+                sectionPl.style.display = 'none';
+                sectionEn.style.display = 'block';
+            } else {
+                sectionPl.style.display = 'block';
+                sectionEn.style.display = 'none';
+            }
+        }
 
         // Populate privacy policy
         populatePrivacyPolicy(data);
