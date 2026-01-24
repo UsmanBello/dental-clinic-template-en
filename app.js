@@ -20,38 +20,28 @@ const mockApiResponse = {
         image: "https://images.unsplash.com/photo-1609207825181-52d3214556dd?w=800&q=80"
     },
     services: [
-        {
-            name: "Dental Exam & Cleaning"
-        },
-        {
-            name: "Teeth Whitening"
-        },
-        {
-            name: "Dental Implants"
-        },
-        {
-            name: "Dental Fillings"
-        },
-        {
-            name: "Emergency Dental Care"
-        }
+        "Dental Exam & Cleaning",
+        "Teeth Whitening",
+        "Dental Implants",
+        "Dental Fillings",
+        "Emergency Dental Care"
     ],
     hours: [
         {
-            "day(s)": "Monday - Thursday",
-            "time": "8:00 AM - 5:00 PM"
+            days: "Monday - Thursday",
+            time: "8:00 AM - 5:00 PM"
         },
         {
-            "day(s)": "Friday",
-            "time": "8:00 AM - 3:00 PM"
+            days: "Friday",
+            time: "8:00 AM - 3:00 PM"
         },
         {
-            "day(s)": "Saturday",
-            "time": "Closed (Emergency only)"
+            days: "Saturday",
+            time: "Closed (Emergency only)"
         },
         {
-            "day(s)": "Sunday",
-            "time": "Closed"
+            days: "Sunday",
+            time: "Closed"
         }
     ],
     policy: {
@@ -137,7 +127,7 @@ function populateServices(data) {
     const servicesList = document.getElementById('services-list');
 
     servicesList.innerHTML = services.map(service => `
-    <li class="service-item">${service.name}</li>
+    <li class="service-item">${service}</li>
   `).join('');
 }
 
@@ -148,7 +138,7 @@ function populateContactHours(data) {
 
     contactHours.innerHTML = hours.map(hour => `
       <div class="contact-hours-item">
-        <span class="contact-hours-day">${hour["day(s)"]}</span>
+        <span class="contact-hours-day">${hour.days}</span>
         <span class="contact-hours-time">${hour.time}</span>
       </div>
     `).join('');
@@ -231,9 +221,9 @@ async function init() {
 }
 
 // Check if we're on the privacy page
-const isPrivacyPage = window.location.pathname.includes('privacy.html') || 
-                       window.location.pathname.endsWith('privacy.html') ||
-                       document.querySelector('#privacy-content');
+const isPrivacyPage = window.location.pathname.includes('privacy.html') ||
+    window.location.pathname.endsWith('privacy.html') ||
+    document.querySelector('#privacy-content');
 
 // Run when DOM is ready (only on main page, not privacy page)
 if (!isPrivacyPage) {

@@ -15,37 +15,27 @@
         "image": "https://images.unsplash.com/photo-1609207825181-52d3214556dd?w=800&q=80"
     },
     "services": [
-        {
-            "name": "Dental Exam & Cleaning"
-        },
-        {
-            "name": "Teeth Whitening"
-        },
-        {
-            "name": "Dental Implants"
-        },
-        {
-            "name": "Dental Fillings"
-        },
-        {
-            "name": "Emergency Dental Care"
-        }
+        "Dental Exam & Cleaning",
+        "Teeth Whitening",
+        "Dental Implants",
+        "Dental Fillings",
+        "Emergency Dental Care"
     ],
     "hours": [
         {
-            "day(s)": "Monday - Thursday",
+            "days": "Monday - Thursday",
             "time": "8:00 AM - 5:00 PM"
         },
         {
-            "day(s)": "Friday",
+            "days": "Friday",
             "time": "8:00 AM - 3:00 PM"
         },
         {
-            "day(s)": "Saturday",
+            "days": "Saturday",
             "time": "Closed (Emergency only)"
         },
         {
-            "day(s)": "Sunday",
+            "days": "Sunday",
             "time": "Closed"
         }
     ],

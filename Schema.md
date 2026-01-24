@@ -36,11 +36,9 @@ interface ApiResponse {
     description: string;
     image: string;
   };
-  services: Array<{
-    name: string;
-  }>;
+  services: string[];
   hours: Array<{
-    day(s): string;
+    days: string;
     time: string;
   }>;
   policy: {
