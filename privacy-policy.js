@@ -16,23 +16,25 @@ function extractCityCountry(address) {
 // Populate privacy policy placeholders
 function populatePrivacyPolicy(data) {
     // Use policy data if available, otherwise fallback to other data sources
-    const placeholders = {
-        '[adres strony]': data.policy?.website_address || (typeof window !== 'undefined' && window.location ? window.location.origin : '[adres strony]'),
-        '[nazwa firmy / imię i nazwisko]': data.policy?.business_name || data.hero.business_name || '[nazwa firmy / imię i nazwisko]',
-        '[miasto/kraj]': data.policy?.city_country || extractCityCountry(data.contact.address) || '[miasto/kraj]',
-        '[adres e-mail]': data.policy?.email || data.contact.email || '[adres e-mail]'
+    const websiteAddress = data.policy?.website_address ||
+        (typeof window !== 'undefined' && window.location ? window.location.origin : '[website address]');
+    const businessName = data.policy?.business_name || data.hero.business_name || '[business name]';
+    const cityCountry = data.policy?.city_country || extractCityCountry(data.contact.address) || '[city/country]';
+    const email = data.policy?.email || data.contact.email || '[e-mail address]';
+
+    const mapping = {
+        '.pp-website-address': websiteAddress,
+        '.pp-business-name': businessName,
+        '.pp-city-country': cityCountry,
+        '.pp-email': email
     };
 
-    // Replace all placeholders in the privacy content
-    const privacyContent = document.getElementById('privacy-content');
-    if (privacyContent) {
-        let content = privacyContent.innerHTML;
-        Object.keys(placeholders).forEach(placeholder => {
-            const regex = new RegExp(placeholder.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g');
-            content = content.replace(regex, placeholders[placeholder]);
-        });
-        privacyContent.innerHTML = content;
-    }
+    Object.keys(mapping).forEach(selector => {
+        const el = document.querySelector(selector);
+        if (el && mapping[selector]) {
+            el.textContent = mapping[selector];
+        }
+    });
 }
 
 // Initialize privacy page
@@ -40,7 +42,7 @@ async function initPrivacyPage() {
     try {
         // Wait a bit for app.js to load if it's being loaded
         await new Promise(resolve => setTimeout(resolve, 100));
-        
+
         // Fetch data (using the same fetchData function from app.js if available)
         let data;
         if (typeof fetchData === 'function') {
