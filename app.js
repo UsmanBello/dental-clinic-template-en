@@ -18,6 +18,9 @@ const TRANSLATIONS = {
         pageTitleMain: 'Dental Clinic',
         pageTitlePrivacy: 'Privacy Policy - Dental Clinic',
         brandPlaceholder: 'Business Name',
+        contactPhoneLabel: 'Phone:',
+        contactEmailLabel: 'Email:',
+        contactAddressLabel: 'Address:',
     },
     pl: {
         navHome: 'Strona główna',
@@ -27,6 +30,9 @@ const TRANSLATIONS = {
         navCall: 'Zadzwoń',
         contactGetInTouch: 'Skontaktuj się z nami',
         footerPrivacy: 'Polityka prywatności',
+        contactPhoneLabel: 'Telefon:',
+        contactEmailLabel: 'E-mail:',
+        contactAddressLabel: 'Adres:',
         aboutImageAlt: 'Klinika stomatologiczna',
         errorTitle: 'Błąd ładowania treści',
         errorMessage: 'Odśwież stronę lub skontaktuj się z nami bezpośrednio.',
@@ -192,6 +198,14 @@ function applyStaticTranslations() {
     if (contactSubheading) {
         contactSubheading.textContent = t.contactGetInTouch;
     }
+
+    // Contact box labels (Phone, Email, Address)
+    const contactPhoneLabelEl = document.getElementById('contact-phone-label');
+    const contactEmailLabelEl = document.getElementById('contact-email-label');
+    const contactAddressLabelEl = document.getElementById('contact-address-label');
+    if (contactPhoneLabelEl) contactPhoneLabelEl.textContent = t.contactPhoneLabel;
+    if (contactEmailLabelEl) contactEmailLabelEl.textContent = t.contactEmailLabel;
+    if (contactAddressLabelEl) contactAddressLabelEl.textContent = t.contactAddressLabel;
 
     // Footer privacy link (only on main page; privacy page already localized)
     const footerPrivacyLink = document.querySelector('.footer-link[href="privacy.html"]');
