@@ -83,6 +83,7 @@ async function initPrivacyPage() {
         const navBusinessNameEl = document.getElementById('nav-business-name');
         const footerBusinessNameEl = document.getElementById('footer-business-name');
         const yearEl = document.getElementById('footer-year');
+        const logoMarkEl = document.getElementById('nav-logo-mark');
 
         const langForFallback = (typeof LANG === 'string' ? LANG.toLowerCase() : 'pl');
         const tForFallback = (typeof TRANSLATIONS === 'object' && TRANSLATIONS[langForFallback])
@@ -90,9 +91,11 @@ async function initPrivacyPage() {
             : { brandPlaceholder: 'Business Name' };
         const brandPlaceholderFallback = tForFallback.brandPlaceholder || 'Business Name';
 
-        if (navBusinessNameEl && data.hero) navBusinessNameEl.textContent = data.hero.business_name || brandPlaceholderFallback;
+        const businessName = data.hero?.business_name || brandPlaceholderFallback;
+        if (navBusinessNameEl && data.hero) navBusinessNameEl.textContent = businessName;
         if (footerBusinessNameEl && data.hero) footerBusinessNameEl.textContent = data.hero.business_name || brandPlaceholderFallback;
         if (yearEl) yearEl.textContent = new Date().getFullYear();
+        if (logoMarkEl && businessName) logoMarkEl.textContent = businessName.charAt(0).toUpperCase();
 
         // Apply language-specific labels for nav/CTAs on the privacy page as well
         if (typeof applyStaticTranslations === 'function') {

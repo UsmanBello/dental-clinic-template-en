@@ -142,9 +142,13 @@ function formatPhoneLink(phone) {
 function populateNavigation(data) {
     const hero = data.hero;
     const navBusinessNameEl = document.getElementById('nav-business-name');
+    const logoMarkEl = document.getElementById('nav-logo-mark');
 
     if (navBusinessNameEl) {
         navBusinessNameEl.textContent = hero.business_name;
+    }
+    if (logoMarkEl && hero.business_name) {
+        logoMarkEl.textContent = hero.business_name.charAt(0).toUpperCase();
     }
 }
 
