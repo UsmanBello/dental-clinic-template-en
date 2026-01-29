@@ -42,7 +42,10 @@ interface ApiResponse {
   };
   services: {
     title: string;
-    items: string[];
+    items: Array<{
+      title: string;
+      description: string;
+    }>;
   };
   hours: {
     title: string;

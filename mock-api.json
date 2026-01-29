@@ -18,11 +18,26 @@
     "services": {
         "title": "Our Services",
         "items": [
-            "Dental Exam & Cleaning",
-            "Teeth Whitening",
-            "Dental Implants",
-            "Dental Fillings",
-            "Emergency Dental Care"
+            {
+                "title": "Dental Exam & Cleaning",
+                "description": "Comprehensive check-up and professional cleaning to keep your teeth and gums healthy."
+            },
+            {
+                "title": "Teeth Whitening",
+                "description": "Safe, effective whitening treatments to restore a brighter, more confident smile."
+            },
+            {
+                "title": "Dental Implants",
+                "description": "Permanent tooth replacement that looks and feels like your natural teeth."
+            },
+            {
+                "title": "Dental Fillings",
+                "description": "Repair cavities and restore damaged teeth with durable, tooth-colored fillings."
+            },
+            {
+                "title": "Emergency Dental Care",
+                "description": "Prompt care when you need it most—pain relief, trauma, and urgent dental issues."
+            }
         ]
     },
     "hours": {

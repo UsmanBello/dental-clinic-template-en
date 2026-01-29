@@ -58,11 +58,26 @@ const mockApiResponse = {
     services: {
         title: "Our Services",
         items: [
-            "Dental Exam & Cleaning",
-            "Teeth Whitening",
-            "Dental Implants",
-            "Dental Fillings",
-            "Emergency Dental Care"
+            {
+                title: "Dental Exam & Cleaning",
+                description: "Comprehensive check-up and professional cleaning to keep your teeth and gums healthy."
+            },
+            {
+                title: "Teeth Whitening",
+                description: "Safe, effective whitening treatments to restore a brighter, more confident smile."
+            },
+            {
+                title: "Dental Implants",
+                description: "Permanent tooth replacement that looks and feels like your natural teeth."
+            },
+            {
+                title: "Dental Fillings",
+                description: "Repair cavities and restore damaged teeth with durable, tooth-colored fillings."
+            },
+            {
+                title: "Emergency Dental Care",
+                description: "Prompt care when you need it most—pain relief, trauma, and urgent dental issues."
+            }
         ]
     },
     hours: {
@@ -235,9 +250,16 @@ function populateServices(data) {
         servicesTitleEl.textContent = servicesSection.title;
     }
 
-    servicesList.innerHTML = servicesSection.items.map(service => `
-    <li class="service-item">${service}</li>
-  `).join('');
+    servicesList.innerHTML = servicesSection.items.map(service => {
+        const title = service.title || (typeof service === 'string' ? service : '');
+        const description = service.description || '';
+        return `
+    <li class="service-item">
+        <span class="service-item-title">${title}</span>
+        ${description ? `<p class="service-item-description">${description}</p>` : ''}
+    </li>
+  `;
+    }).join('');
 }
 
 // Populate Contact Hours
