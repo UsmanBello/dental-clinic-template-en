@@ -353,13 +353,28 @@ body {
     line-height: 1.6;
     transition: all 0.3s ease;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 0.75rem;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
 }
 
+.service-item-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+    flex: 1;
+}
+
 .service-item-title {
     font-weight: bold;
+}
+
+.service-item-description {
+    margin: 0;
+    font-weight: normal;
+    font-size: 0.9375rem;
+    color: var(--muted-foreground, var(--foreground));
 }
 
 .service-item::before {

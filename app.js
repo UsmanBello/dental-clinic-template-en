@@ -259,8 +259,10 @@ function populateServices(data) {
         const description = service.description || '';
         return `
     <li class="service-item">
-        <span class="service-item-title">${title}</span>
-        ${description ? `<p class="service-item-description">${description}</p>` : ''}
+        <div class="service-item-content">
+            <span class="service-item-title">${title}</span>
+            ${description ? `<p class="service-item-description">${description}</p>` : ''}
+        </div>
     </li>
   `;
     }).join('');
