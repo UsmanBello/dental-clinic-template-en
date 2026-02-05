@@ -138,6 +138,52 @@ async function fetchData() {
     }
 }
 
+// localStorage cache for stale-while-revalidate
+const CACHE_KEY = 'dentalData_v1';
+
+// Populate all sections from data (shared for cache + fresh render)
+function renderData(data) {
+    populateNavigation(data);
+    populateHero(data);
+    populateAbout(data);
+    populateServices(data);
+    populateContact(data);
+    populateContactHours(data);
+    populateFooter(data);
+}
+
+// Read cached data from localStorage (returns null if missing or invalid)
+function getCachedFromStorage() {
+    try {
+        const raw = localStorage.getItem(CACHE_KEY);
+        if (!raw) return null;
+        return JSON.parse(raw);
+    } catch {
+        return null;
+    }
+}
+
+// Write data to localStorage
+function setCachedInStorage(data) {
+    try {
+        localStorage.setItem(CACHE_KEY, JSON.stringify(data));
+    } catch (e) {
+        console.warn('Could not write cache to localStorage', e);
+    }
+}
+
+// Get data: show localStorage cache immediately if available, then fetch and replace with fresh data
+async function getData() {
+    const stored = getCachedFromStorage();
+    if (stored) {
+        renderData(stored);
+    }
+    const data = await fetchData();
+    setCachedInStorage(data);
+    renderData(data);
+    return data;
+}
+
 // Format phone number for tel: link
 function formatPhoneLink(phone) {
     return `tel:${phone.replace(/[^\d+]/g, '')}`;
@@ -356,16 +402,7 @@ function initMobileMenu() {
 // Initialize page
 async function init() {
     try {
-        const data = await fetchData();
-
-        // Populate all sections
-        populateNavigation(data);
-        populateHero(data);
-        populateAbout(data);
-        populateServices(data);
-        populateContact(data);
-        populateContactHours(data);
-        populateFooter(data);
+        await getData();
 
         // Apply language-specific UI labels
         applyStaticTranslations();
