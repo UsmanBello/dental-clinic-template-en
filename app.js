@@ -25,7 +25,7 @@ const TRANSLATIONS = {
         loadingMessage: 'Preparing your experience…',
     },
     pl: {
-        navHome: 'Strona główna',
+        navHome: 'Start',
         navAbout: 'O nas',
         navServices: 'Usługi',
         navContact: 'Kontakt',
@@ -217,6 +217,20 @@ function populateNavigation(data) {
     if (logoMarkEl && hero.business_name) {
         logoMarkEl.textContent = hero.business_name.charAt(0).toUpperCase();
     }
+
+    // Nav labels for About and Services from API (match section titles)
+    if (data.about?.title) {
+        const navAbout = document.getElementById('nav-link-about');
+        const navAboutMobile = document.getElementById('nav-link-about-mobile');
+        if (navAbout) navAbout.textContent = data.about.title;
+        if (navAboutMobile) navAboutMobile.textContent = data.about.title;
+    }
+    if (data.services?.title) {
+        const navServices = document.getElementById('nav-link-services');
+        const navServicesMobile = document.getElementById('nav-link-services-mobile');
+        if (navServices) navServices.textContent = data.services.title;
+        if (navServicesMobile) navServicesMobile.textContent = data.services.title;
+    }
 }
 
 // Apply language-specific labels for navigation, CTAs, etc.
@@ -224,29 +238,23 @@ function applyStaticTranslations() {
     const lang = (typeof LANG === 'string' ? LANG.toLowerCase() : 'pl');
     const t = TRANSLATIONS[lang] || TRANSLATIONS.pl;
 
-    // Desktop nav links
+    // Desktop nav links (About & Services labels come from API in populateNavigation)
     const navHome = document.getElementById('nav-link-home');
-    const navAbout = document.getElementById('nav-link-about');
-    const navServices = document.getElementById('nav-link-services');
     const navContact = document.getElementById('nav-link-contact');
     const navBtnCall = document.getElementById('nav-btn-call');
 
     if (navHome) navHome.textContent = t.navHome;
-    if (navAbout) navAbout.textContent = t.navAbout;
-    if (navServices) navServices.textContent = t.navServices;
+    // navAbout and navServices come from API in populateNavigation (section titles)
     if (navContact) navContact.textContent = t.navContact;
     if (navBtnCall) navBtnCall.textContent = t.navCall;
 
     // Mobile nav links
     const navHomeMobile = document.getElementById('nav-link-home-mobile');
-    const navAboutMobile = document.getElementById('nav-link-about-mobile');
-    const navServicesMobile = document.getElementById('nav-link-services-mobile');
     const navContactMobile = document.getElementById('nav-link-contact-mobile');
     const navBtnCallMobile = document.getElementById('nav-btn-call-mobile');
 
     if (navHomeMobile) navHomeMobile.textContent = t.navHome;
-    if (navAboutMobile) navAboutMobile.textContent = t.navAbout;
-    if (navServicesMobile) navServicesMobile.textContent = t.navServices;
+    // About and Services labels set from API in populateNavigation
     if (navContactMobile) navContactMobile.textContent = t.navContact;
     if (navBtnCallMobile) navBtnCallMobile.textContent = t.navCall;
 
