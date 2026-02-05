@@ -116,6 +116,9 @@ const mockApiResponse = {
         business_name: "BrightSmile Dental Care",
         city_country: "San Diego, CA",
         email: "info@brightsmiledentalcare.com"
+    },
+    theme: {
+        brand_color: "#0d9488"
     }
 };
 
@@ -145,8 +148,16 @@ async function fetchData() {
 // localStorage cache for stale-while-revalidate
 const CACHE_KEY = 'dentalData_v1';
 
+// Apply theme from API (e.g. brand color -> --primary)
+function applyTheme(data) {
+    if (data.theme?.brand_color) {
+        document.documentElement.style.setProperty('--primary', data.theme.brand_color);
+    }
+}
+
 // Populate all sections from data (shared for cache + fresh render)
 function renderData(data) {
+    applyTheme(data);
     populateNavigation(data);
     populateHero(data);
     populateAbout(data);
