@@ -21,6 +21,8 @@ const TRANSLATIONS = {
         contactPhoneLabel: 'Phone:',
         contactEmailLabel: 'Email:',
         contactAddressLabel: 'Address:',
+        loadingWelcome: 'Welcome',
+        loadingMessage: 'Preparing your experience…',
     },
     pl: {
         navHome: 'Strona główna',
@@ -39,6 +41,8 @@ const TRANSLATIONS = {
         pageTitleMain: 'Klinika stomatologiczna',
         pageTitlePrivacy: 'Polityka prywatności - Klinika stomatologiczna',
         brandPlaceholder: 'Nazwa firmy',
+        loadingWelcome: 'Witamy',
+        loadingMessage: 'Przygotowujemy dla Ciebie stronę…',
     }
 };
 const API_BASE_URL = 'https://spreadsheet-cms-service-v2-99965753e5fb.herokuapp.com/api/dental-client/brightsmile'; // Will be set when backend is ready
@@ -172,15 +176,26 @@ function setCachedInStorage(data) {
     }
 }
 
+// Hide the welcome loading screen (called once we have content to show)
+function hideLoadingScreen() {
+    const el = document.getElementById('loading-screen');
+    if (el) {
+        el.classList.add('hidden');
+        el.setAttribute('aria-hidden', 'true');
+    }
+}
+
 // Get data: show localStorage cache immediately if available, then fetch and replace with fresh data
 async function getData() {
     const stored = getCachedFromStorage();
     if (stored) {
         renderData(stored);
+        hideLoadingScreen();
     }
     const data = await fetchData();
     setCachedInStorage(data);
     renderData(data);
+    hideLoadingScreen();
     return data;
 }
 
@@ -399,9 +414,20 @@ function initMobileMenu() {
     }
 }
 
+// Set loading screen copy from current language (runs before getData)
+function applyLoadingScreenTranslations() {
+    const lang = (typeof LANG === 'string' ? LANG.toLowerCase() : 'pl');
+    const t = TRANSLATIONS[lang] || TRANSLATIONS.pl;
+    const titleEl = document.getElementById('loading-screen-title');
+    const messageEl = document.getElementById('loading-screen-message');
+    if (titleEl && t.loadingWelcome) titleEl.textContent = t.loadingWelcome;
+    if (messageEl && t.loadingMessage) messageEl.textContent = t.loadingMessage;
+}
+
 // Initialize page
 async function init() {
     try {
+        applyLoadingScreenTranslations();
         await getData();
 
         // Apply language-specific UI labels
