@@ -117,6 +117,14 @@ async function initPrivacyPage() {
             }
         }
 
+        // Apply theme (brand color) from fetched data
+        if (typeof applyTheme === 'function') {
+            applyTheme(data);
+        } else if (data.theme?.brand_color) {
+            // Fallback: apply theme directly if applyTheme function not available
+            document.documentElement.style.setProperty('--primary', data.theme.brand_color);
+        }
+
         // Populate privacy policy
         populatePrivacyPolicy(data);
 

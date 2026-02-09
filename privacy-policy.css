@@ -49,6 +49,7 @@
 }
 
 .privacy-link:hover {
+    color: color-mix(in srgb, var(--primary) 85%, black);
     text-decoration: underline;
 }
 

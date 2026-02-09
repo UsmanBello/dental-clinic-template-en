@@ -248,7 +248,7 @@ body {
 }
 
 .btn-primary:hover {
-    background-color: oklch(0.5 0.15 185);
+    background-color: color-mix(in srgb, var(--primary) 85%, black);
     transform: translateY(-2px);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
@@ -486,7 +486,7 @@ body {
 }
 
 .contact-link:hover {
-    color: oklch(0.5 0.15 185);
+    color: color-mix(in srgb, var(--primary) 85%, black);
     text-decoration: underline;
 }
 
