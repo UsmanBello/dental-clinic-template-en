@@ -1,6 +1,7 @@
 Section          | Key                  | Value                                                    | Order
 -----------------|----------------------|----------------------------------------------------------|-------
 Theme            | brand_color          | #0d9488                                                  | 0
+Theme            | brand_logo           | https://example.com/logo.png                             | 1
 Hero             | business_name        | BrightSmile Dental Care                                  | 1
 Hero             | tagline              | Modern Dentistry for Confident Smiles                    | 2
 Hero             | hero_image           | https://images.unsplash.com/photo-1606811971618...       | 3
@@ -27,6 +28,7 @@ Social           | instagram            | https://www.instagram.com/brightsmiled
 interface ApiResponse {
   theme: {
     brand_color: string;       // hex, e.g. "#0d9488"
+    brand_logo?: string;       // optional logo image URL; if set, nav shows logo instead of initial
   };
   hero: {
     business_name: string;

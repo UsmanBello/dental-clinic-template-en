@@ -118,7 +118,8 @@ const mockApiResponse = {
         email: "info@brightsmiledentalcare.com"
     },
     theme: {
-        brand_color: "#0d9488"
+        brand_color: "#0d9488",
+        brand_logo: ""
     }
 };
 
@@ -219,14 +220,26 @@ function formatPhoneLink(phone) {
 // Populate Navigation
 function populateNavigation(data) {
     const hero = data.hero;
+    const theme = data.theme;
     const navBusinessNameEl = document.getElementById('nav-business-name');
     const logoMarkEl = document.getElementById('nav-logo-mark');
 
-    if (navBusinessNameEl) {
+    if (navBusinessNameEl && hero?.business_name) {
         navBusinessNameEl.textContent = hero.business_name;
     }
-    if (logoMarkEl && hero.business_name) {
-        logoMarkEl.textContent = hero.business_name.charAt(0).toUpperCase();
+    if (logoMarkEl && hero?.business_name) {
+        if (theme?.brand_logo) {
+            logoMarkEl.classList.add('logo-mark--img');
+            logoMarkEl.innerHTML = '';
+            const img = document.createElement('img');
+            img.src = theme.brand_logo;
+            img.alt = hero.business_name;
+            img.className = 'logo-mark-image';
+            logoMarkEl.appendChild(img);
+        } else {
+            logoMarkEl.classList.remove('logo-mark--img');
+            logoMarkEl.textContent = hero.business_name.charAt(0).toUpperCase();
+        }
     }
 
     // Nav labels for About and Services from API (match section titles)

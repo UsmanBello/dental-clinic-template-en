@@ -74,6 +74,10 @@ async function initPrivacyPage() {
                         business_name: brandPlaceholder,
                         city_country: '',
                         email: ''
+                    },
+                    theme: {
+                        brand_color: '',
+                        brand_logo: ''
                     }
                 };
             }
@@ -95,7 +99,20 @@ async function initPrivacyPage() {
         if (navBusinessNameEl && data.hero) navBusinessNameEl.textContent = businessName;
         if (footerBusinessNameEl && data.hero) footerBusinessNameEl.textContent = data.hero.business_name || brandPlaceholderFallback;
         if (yearEl) yearEl.textContent = new Date().getFullYear();
-        if (logoMarkEl && businessName) logoMarkEl.textContent = businessName.charAt(0).toUpperCase();
+        if (logoMarkEl && businessName) {
+            if (data.theme?.brand_logo) {
+                logoMarkEl.classList.add('logo-mark--img');
+                logoMarkEl.innerHTML = '';
+                const img = document.createElement('img');
+                img.src = data.theme.brand_logo;
+                img.alt = businessName;
+                img.className = 'logo-mark-image';
+                logoMarkEl.appendChild(img);
+            } else {
+                logoMarkEl.classList.remove('logo-mark--img');
+                logoMarkEl.textContent = businessName.charAt(0).toUpperCase();
+            }
+        }
 
         // Apply language-specific labels for nav/CTAs on the privacy page as well
         if (typeof applyStaticTranslations === 'function') {

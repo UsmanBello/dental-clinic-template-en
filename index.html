@@ -12,7 +12,9 @@
     <!-- Welcome loading screen (shown when no cache; first-time load) -->
     <div id="loading-screen" class="loading-screen" aria-hidden="false">
         <div class="loading-screen-inner">
-            <div class="loading-screen-logo" aria-hidden="true">B</div>
+            <div class="loading-screen-logo" aria-hidden="true">
+                <span class="loading-spinner" aria-hidden="true"></span>
+            </div>
             <h2 class="loading-screen-title" id="loading-screen-title">Welcome</h2>
             <p class="loading-screen-message" id="loading-screen-message">Preparing your experience…</p>
             <div class="loading-screen-dots" aria-hidden="true">
@@ -21,6 +23,24 @@
         </div>
     </div>
 
+    <script>
+        (function () {
+            try {
+                var raw = localStorage.getItem('dentalData_v1');
+                if (raw) {
+                    var data = JSON.parse(raw);
+                    if (data && (data.hero || data.contact)) {
+                        var el = document.getElementById('loading-screen');
+                        if (el) {
+                            el.classList.add('hidden');
+                            el.setAttribute('aria-hidden', 'true');
+                        }
+                    }
+                }
+            } catch (e) { }
+        })();
+    </script>
+
     <!-- Navigation -->
     <header class="site-header">
         <!-- Main Navigation -->
@@ -28,7 +48,7 @@
             <div class="container nav-inner">
                 <!-- Logo -->
                 <a href="#hero" class="logo">
-                    <div id="nav-logo-mark" class="logo-mark">B</div>
+                    <div id="nav-logo-mark" class="logo-mark"></div>
                     <span id="nav-business-name" class="logo-text">Loading...</span>
                 </a>
 
