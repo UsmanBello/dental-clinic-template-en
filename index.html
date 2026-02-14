@@ -23,31 +23,15 @@
         </div>
     </div>
 
-    <script>
-        (function () {
-            try {
-                var raw = localStorage.getItem('dentalData_v1');
-                if (raw) {
-                    var data = JSON.parse(raw);
-                    if (data && (data.hero || data.contact)) {
-                        var el = document.getElementById('loading-screen');
-                        if (el) {
-                            el.classList.add('hidden');
-                            el.setAttribute('aria-hidden', 'true');
-                        }
-                    }
-                }
-            } catch (e) { }
-        })();
-    </script>
-
     <!-- Error screen (shown when server/fetch fails; no fallback data) -->
     <div id="error-screen" class="error-screen hidden" aria-hidden="true" role="alert">
         <div class="error-screen-inner">
             <div class="error-screen-icon" aria-hidden="true"></div>
             <h2 id="error-screen-title" class="error-screen-title">Page loading failed</h2>
-            <p id="error-screen-message" class="error-screen-message">We couldn't load the page. Please check your connection and try again.</p>
-            <button type="button" id="error-screen-try-again" class="btn btn-primary error-screen-btn">Try again</button>
+            <p id="error-screen-message" class="error-screen-message">We couldn't load the page. Please check your
+                connection and try again.</p>
+            <button type="button" id="error-screen-try-again" class="btn btn-primary error-screen-btn">Try
+                again</button>
         </div>
     </div>
 

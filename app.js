@@ -160,6 +160,18 @@ function applyTheme(data) {
     }
 }
 
+// Apply theme from cache as soon as script runs (reduces flash of default brand color before DOMContentLoaded)
+(function applyThemeFromCacheEarly() {
+    try {
+        const raw = localStorage.getItem(CACHE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (data?.theme?.brand_color) {
+            document.documentElement.style.setProperty('--primary', data.theme.brand_color);
+        }
+    } catch (e) { }
+})();
+
 // Populate all sections from data (shared for cache + fresh render)
 function renderData(data) {
     applyTheme(data);
@@ -246,11 +258,7 @@ async function retryLoad() {
 
 // Get data: show localStorage cache immediately if available, then fetch and replace with fresh data. On fetch failure, show error screen (no fallback data).
 async function getData() {
-    const stored = getCachedFromStorage();
-    if (stored) {
-        renderData(stored);
-        hideLoadingScreen();
-    }
+
     try {
         const data = await fetchData();
         setCachedInStorage(data);
@@ -519,6 +527,12 @@ function applyLoadingScreenTranslations() {
 async function init() {
     try {
         applyLoadingScreenTranslations();
+        // Sync: read cache and show cached content immediately (no await), so no flash of default theme
+        const stored = getCachedFromStorage();
+        if (stored) {
+            renderData(stored);
+            hideLoadingScreen();
+        }
         const data = await getData();
         if (!data) return; // Error screen is already shown; "Try again" will call retryLoad()
 
