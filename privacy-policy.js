@@ -39,127 +39,118 @@ function populatePrivacyPolicy(data) {
     });
 }
 
+// Apply a data object to the privacy page (nav, footer, theme, policy). Used for both cached and fetched data.
+function applyDataToPrivacyPage(data) {
+    const navBusinessNameEl = document.getElementById('nav-business-name');
+    const footerBusinessNameEl = document.getElementById('footer-business-name');
+    const yearEl = document.getElementById('footer-year');
+    const logoMarkEl = document.getElementById('nav-logo-mark');
+
+    const langForFallback = (typeof LANG === 'string' ? LANG.toLowerCase() : 'pl');
+    const tForFallback = (typeof TRANSLATIONS === 'object' && TRANSLATIONS[langForFallback])
+        ? TRANSLATIONS[langForFallback]
+        : { brandPlaceholder: 'Business Name' };
+    const brandPlaceholderFallback = tForFallback.brandPlaceholder || 'Business Name';
+    const businessName = data.hero?.business_name || brandPlaceholderFallback;
+
+    if (footerBusinessNameEl && data.hero) footerBusinessNameEl.textContent = data.hero.business_name || brandPlaceholderFallback;
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+    const logoLinkEl = logoMarkEl ? logoMarkEl.closest('.logo') : null;
+    if (logoMarkEl && businessName) {
+        if (data.theme?.brand_logo) {
+            logoMarkEl.classList.add('logo-mark--img');
+            logoMarkEl.innerHTML = '';
+            const img = document.createElement('img');
+            img.src = data.theme.brand_logo;
+            img.alt = businessName;
+            img.className = 'logo-mark-image';
+            logoMarkEl.appendChild(img);
+            if (logoLinkEl) logoLinkEl.classList.add('logo--image-only');
+            if (navBusinessNameEl) navBusinessNameEl.setAttribute('aria-hidden', 'true');
+        } else {
+            logoMarkEl.classList.remove('logo-mark--img');
+            logoMarkEl.textContent = businessName.charAt(0).toUpperCase();
+            if (logoLinkEl) logoLinkEl.classList.remove('logo--image-only');
+            if (navBusinessNameEl) {
+                navBusinessNameEl.setAttribute('aria-hidden', 'false');
+                navBusinessNameEl.textContent = businessName;
+            }
+        }
+    }
+
+    if (typeof applyStaticTranslations === 'function') applyStaticTranslations();
+    const lang = (typeof LANG === 'string' ? LANG.toLowerCase() : 'pl');
+    const sectionPl = document.getElementById('privacy-section-pl');
+    const sectionEn = document.getElementById('privacy-section-en');
+    if (sectionPl && sectionEn) {
+        if (lang === 'en') {
+            sectionPl.style.display = 'none';
+            sectionEn.style.display = 'block';
+        } else {
+            sectionPl.style.display = 'block';
+            sectionEn.style.display = 'none';
+        }
+    }
+    if (typeof applyTheme === 'function') {
+        applyTheme(data);
+    } else if (data.theme?.brand_color) {
+        document.documentElement.style.setProperty('--primary', data.theme.brand_color);
+    }
+    populatePrivacyPolicy(data);
+    if (typeof initMobileMenu === 'function') initMobileMenu();
+}
+
 // Initialize privacy page
 async function initPrivacyPage() {
     try {
-        // Wait a bit for app.js to load if it's being loaded
-        await new Promise(resolve => setTimeout(resolve, 100));
+        // Sync: read from localStorage first (app.js uses same CACHE_KEY). If we have cache, show it immediately so nav/footer don't show "Loading".
+        const stored = (typeof getCachedFromStorage === 'function') ? getCachedFromStorage() : null;
+        if (stored) {
+            applyDataToPrivacyPage(stored);
+        }
 
-        // Fetch data (using the same fetchData function from app.js if available)
+        // Then fetch fresh data and update (or keep showing cache if fetch fails)
         let data;
         if (typeof fetchData === 'function') {
-            data = await fetchData();
+            try {
+                data = await fetchData();
+            } catch (error) {
+                console.error('Error fetching data on privacy page:', error);
+                if (stored) return; // Already showing cached data
+                data = getFallbackPrivacyData();
+            }
         } else {
-            // Fallback: fetch from mock API
             try {
                 const response = await fetch('mock-api.json');
-                if (!response.ok) {
-                    throw new Error(`HTTP error! status: ${response.status}`);
-                }
+                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
                 data = await response.json();
             } catch (error) {
                 console.error('Error fetching mock data:', error);
-                // Use fallback data structure, localized placeholder name
-                const lang = (typeof LANG === 'string' ? LANG.toLowerCase() : 'pl');
-                const t = (typeof TRANSLATIONS === 'object' && TRANSLATIONS[lang])
-                    ? TRANSLATIONS[lang]
-                    : { brandPlaceholder: 'Business Name' };
-                const brandPlaceholder = t.brandPlaceholder || 'Business Name';
-
-                data = {
-                    hero: { business_name: brandPlaceholder },
-                    contact: { email: '', address: '' },
-                    policy: {
-                        website_address: window.location?.origin || '',
-                        business_name: brandPlaceholder,
-                        city_country: '',
-                        email: ''
-                    },
-                    theme: {
-                        brand_color: '',
-                        brand_logo: ''
-                    }
-                };
+                data = getFallbackPrivacyData();
             }
         }
 
-        // Populate navigation
-        const navBusinessNameEl = document.getElementById('nav-business-name');
-        const footerBusinessNameEl = document.getElementById('footer-business-name');
-        const yearEl = document.getElementById('footer-year');
-        const logoMarkEl = document.getElementById('nav-logo-mark');
-
-        const langForFallback = (typeof LANG === 'string' ? LANG.toLowerCase() : 'pl');
-        const tForFallback = (typeof TRANSLATIONS === 'object' && TRANSLATIONS[langForFallback])
-            ? TRANSLATIONS[langForFallback]
-            : { brandPlaceholder: 'Business Name' };
-        const brandPlaceholderFallback = tForFallback.brandPlaceholder || 'Business Name';
-
-        const businessName = data.hero?.business_name || brandPlaceholderFallback;
-        if (footerBusinessNameEl && data.hero) footerBusinessNameEl.textContent = data.hero.business_name || brandPlaceholderFallback;
-        if (yearEl) yearEl.textContent = new Date().getFullYear();
-        const logoLinkEl = logoMarkEl ? logoMarkEl.closest('.logo') : null;
-        if (logoMarkEl && businessName) {
-            if (data.theme?.brand_logo) {
-                logoMarkEl.classList.add('logo-mark--img');
-                logoMarkEl.innerHTML = '';
-                const img = document.createElement('img');
-                img.src = data.theme.brand_logo;
-                img.alt = businessName;
-                img.className = 'logo-mark-image';
-                logoMarkEl.appendChild(img);
-                if (logoLinkEl) logoLinkEl.classList.add('logo--image-only');
-                if (navBusinessNameEl) navBusinessNameEl.setAttribute('aria-hidden', 'true');
-            } else {
-                logoMarkEl.classList.remove('logo-mark--img');
-                logoMarkEl.textContent = businessName.charAt(0).toUpperCase();
-                if (logoLinkEl) logoLinkEl.classList.remove('logo--image-only');
-                if (navBusinessNameEl) {
-                    navBusinessNameEl.setAttribute('aria-hidden', 'false');
-                    navBusinessNameEl.textContent = businessName;
-                }
-            }
-        }
-
-        // Apply language-specific labels for nav/CTAs on the privacy page as well
-        if (typeof applyStaticTranslations === 'function') {
-            applyStaticTranslations();
-        }
-
-        // Toggle privacy sections based on global LANG ('pl' | 'en')
-        const lang = (typeof LANG === 'string' ? LANG.toLowerCase() : 'pl');
-        const sectionPl = document.getElementById('privacy-section-pl');
-        const sectionEn = document.getElementById('privacy-section-en');
-
-        if (sectionPl && sectionEn) {
-            if (lang === 'en') {
-                sectionPl.style.display = 'none';
-                sectionEn.style.display = 'block';
-            } else {
-                sectionPl.style.display = 'block';
-                sectionEn.style.display = 'none';
-            }
-        }
-
-        // Apply theme (brand color) from fetched data
-        if (typeof applyTheme === 'function') {
-            applyTheme(data);
-        } else if (data.theme?.brand_color) {
-            // Fallback: apply theme directly if applyTheme function not available
-            document.documentElement.style.setProperty('--primary', data.theme.brand_color);
-        }
-
-        // Populate privacy policy
-        populatePrivacyPolicy(data);
-
-        // Initialize mobile menu if function exists
-        if (typeof initMobileMenu === 'function') {
-            initMobileMenu();
-        }
+        applyDataToPrivacyPage(data);
     } catch (error) {
         console.error('Error initializing privacy page:', error);
-        // Don't show error message, just log it - the page should still display
     }
+}
+
+function getFallbackPrivacyData() {
+    const lang = (typeof LANG === 'string' ? LANG.toLowerCase() : 'pl');
+    const t = (typeof TRANSLATIONS === 'object' && TRANSLATIONS[lang]) ? TRANSLATIONS[lang] : { brandPlaceholder: 'Business Name' };
+    const brandPlaceholder = t.brandPlaceholder || 'Business Name';
+    return {
+        hero: { business_name: brandPlaceholder },
+        contact: { email: '', address: '' },
+        policy: {
+            website_address: window.location?.origin || '',
+            business_name: brandPlaceholder,
+            city_country: '',
+            email: ''
+        },
+        theme: { brand_color: '', brand_logo: '' }
+    };
 }
 
 // Run when DOM is ready
