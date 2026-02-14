@@ -103,10 +103,14 @@ function applyDataToPrivacyPage(data) {
 // Initialize privacy page
 async function initPrivacyPage() {
     try {
-        // Sync: read from localStorage first (app.js uses same CACHE_KEY). If we have cache, show it immediately so nav/footer don't show "Loading".
+        // Sync: read from localStorage first (app.js uses same CACHE_KEY). If we have cache, show it immediately and hide loading.
         const stored = (typeof getCachedFromStorage === 'function') ? getCachedFromStorage() : null;
         if (stored) {
             applyDataToPrivacyPage(stored);
+            if (typeof hideLoadingScreen === 'function') hideLoadingScreen();
+        } else {
+            // No cache: show loading screen (translations from app.js if available), then fetch
+            if (typeof applyLoadingScreenTranslations === 'function') applyLoadingScreenTranslations();
         }
 
         // Then fetch fresh data and update (or keep showing cache if fetch fails)
@@ -131,8 +135,10 @@ async function initPrivacyPage() {
         }
 
         applyDataToPrivacyPage(data);
+        if (typeof hideLoadingScreen === 'function') hideLoadingScreen();
     } catch (error) {
         console.error('Error initializing privacy page:', error);
+        if (typeof hideLoadingScreen === 'function') hideLoadingScreen();
     }
 }
 
