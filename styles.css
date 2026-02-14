@@ -104,6 +104,11 @@ body {
     letter-spacing: -0.01em;
 }
 
+/* When brand logo image is shown, hide the business name text next to it */
+.logo.logo--image-only .logo-text {
+    display: none;
+}
+
 /* Desktop Navigation Links */
 .nav-links-desktop {
     display: none;

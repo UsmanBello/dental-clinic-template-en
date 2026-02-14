@@ -276,12 +276,11 @@ function populateNavigation(data) {
     const theme = data.theme;
     const navBusinessNameEl = document.getElementById('nav-business-name');
     const logoMarkEl = document.getElementById('nav-logo-mark');
+    const logoLinkEl = logoMarkEl?.closest('.logo');
 
-    if (navBusinessNameEl && hero?.business_name) {
-        navBusinessNameEl.textContent = hero.business_name;
-    }
     if (logoMarkEl && hero?.business_name) {
         if (theme?.brand_logo) {
+            // Logo image only: hide initial and business name
             logoMarkEl.classList.add('logo-mark--img');
             logoMarkEl.innerHTML = '';
             const img = document.createElement('img');
@@ -289,12 +288,19 @@ function populateNavigation(data) {
             img.alt = hero.business_name;
             img.className = 'logo-mark-image';
             logoMarkEl.appendChild(img);
+            if (logoLinkEl) logoLinkEl.classList.add('logo--image-only');
+            if (navBusinessNameEl) navBusinessNameEl.setAttribute('aria-hidden', 'true');
         } else {
+            // No logo: show initial and business name
             logoMarkEl.classList.remove('logo-mark--img');
             logoMarkEl.textContent = hero.business_name.charAt(0).toUpperCase();
+            if (logoLinkEl) logoLinkEl.classList.remove('logo--image-only');
+            if (navBusinessNameEl) {
+                navBusinessNameEl.setAttribute('aria-hidden', 'false');
+                navBusinessNameEl.textContent = hero.business_name;
+            }
         }
     }
-
     // Nav labels for About and Services from API (match section titles)
     if (data.about?.title) {
         const navAbout = document.getElementById('nav-link-about');

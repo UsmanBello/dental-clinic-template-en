@@ -96,9 +96,9 @@ async function initPrivacyPage() {
         const brandPlaceholderFallback = tForFallback.brandPlaceholder || 'Business Name';
 
         const businessName = data.hero?.business_name || brandPlaceholderFallback;
-        if (navBusinessNameEl && data.hero) navBusinessNameEl.textContent = businessName;
         if (footerBusinessNameEl && data.hero) footerBusinessNameEl.textContent = data.hero.business_name || brandPlaceholderFallback;
         if (yearEl) yearEl.textContent = new Date().getFullYear();
+        const logoLinkEl = logoMarkEl ? logoMarkEl.closest('.logo') : null;
         if (logoMarkEl && businessName) {
             if (data.theme?.brand_logo) {
                 logoMarkEl.classList.add('logo-mark--img');
@@ -108,9 +108,16 @@ async function initPrivacyPage() {
                 img.alt = businessName;
                 img.className = 'logo-mark-image';
                 logoMarkEl.appendChild(img);
+                if (logoLinkEl) logoLinkEl.classList.add('logo--image-only');
+                if (navBusinessNameEl) navBusinessNameEl.setAttribute('aria-hidden', 'true');
             } else {
                 logoMarkEl.classList.remove('logo-mark--img');
                 logoMarkEl.textContent = businessName.charAt(0).toUpperCase();
+                if (logoLinkEl) logoLinkEl.classList.remove('logo--image-only');
+                if (navBusinessNameEl) {
+                    navBusinessNameEl.setAttribute('aria-hidden', 'false');
+                    navBusinessNameEl.textContent = businessName;
+                }
             }
         }
 
