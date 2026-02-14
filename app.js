@@ -23,6 +23,9 @@ const TRANSLATIONS = {
         contactAddressLabel: 'Address:',
         loadingWelcome: 'Welcome',
         loadingMessage: 'Preparing your experience…',
+        errorScreenTitle: 'Page loading failed',
+        errorScreenMessage: 'We couldn\'t load the page. Please check your connection and try again.',
+        errorScreenTryAgain: 'Try again',
     },
     pl: {
         navHome: 'Start',
@@ -43,6 +46,9 @@ const TRANSLATIONS = {
         brandPlaceholder: 'Nazwa firmy',
         loadingWelcome: 'Witamy',
         loadingMessage: 'Przygotowujemy dla Ciebie stronę…',
+        errorScreenTitle: 'Nie udało się załadować strony',
+        errorScreenMessage: 'Nie mogliśmy załadować treści. Sprawdź połączenie i spróbuj ponownie.',
+        errorScreenTryAgain: 'Spróbuj ponownie',
     }
 };
 const API_BASE_URL = 'https://spreadsheet-cms-service-v2-99965753e5fb.herokuapp.com/api/dental-client-no-cache/brightsmile'; // Will be set when backend is ready
@@ -140,9 +146,7 @@ async function fetchData() {
         return data;
     } catch (error) {
         console.error('Error fetching data:', error);
-        // Fallback to mock data on error
-        console.warn('Falling back to mock data');
-        return mockApiResponse;
+        throw error;
     }
 }
 
@@ -197,18 +201,67 @@ function hideLoadingScreen() {
     }
 }
 
-// Get data: show localStorage cache immediately if available, then fetch and replace with fresh data
+// Show the loading screen again (e.g. when retrying after error)
+function showLoadingScreen() {
+    const el = document.getElementById('loading-screen');
+    if (el) {
+        el.classList.remove('hidden');
+        el.setAttribute('aria-hidden', 'false');
+    }
+}
+
+// Show the error screen when server/fetch fails (no fallback data)
+function showErrorScreen() {
+    const lang = (typeof LANG === 'string' ? LANG.toLowerCase() : 'pl');
+    const t = TRANSLATIONS[lang] || TRANSLATIONS.pl;
+    const screen = document.getElementById('error-screen');
+    const titleEl = document.getElementById('error-screen-title');
+    const messageEl = document.getElementById('error-screen-message');
+    const btnEl = document.getElementById('error-screen-try-again');
+    if (titleEl && t.errorScreenTitle) titleEl.textContent = t.errorScreenTitle;
+    if (messageEl && t.errorScreenMessage) messageEl.textContent = t.errorScreenMessage;
+    if (btnEl && t.errorScreenTryAgain) btnEl.textContent = t.errorScreenTryAgain;
+    if (screen) {
+        screen.classList.remove('hidden');
+        screen.setAttribute('aria-hidden', 'false');
+    }
+    if (btnEl) {
+        btnEl.onclick = function () {
+            document.getElementById('error-screen').classList.add('hidden');
+            document.getElementById('error-screen').setAttribute('aria-hidden', 'true');
+            showLoadingScreen();
+            retryLoad();
+        };
+    }
+}
+
+// Retry loading data (used by error screen "Try again" button)
+async function retryLoad() {
+    const data = await getData();
+    if (data) {
+        applyStaticTranslations();
+        initMobileMenu();
+    }
+}
+
+// Get data: show localStorage cache immediately if available, then fetch and replace with fresh data. On fetch failure, show error screen (no fallback data).
 async function getData() {
     const stored = getCachedFromStorage();
     if (stored) {
         renderData(stored);
         hideLoadingScreen();
     }
-    const data = await fetchData();
-    setCachedInStorage(data);
-    renderData(data);
-    hideLoadingScreen();
-    return data;
+    try {
+        const data = await fetchData();
+        setCachedInStorage(data);
+        renderData(data);
+        hideLoadingScreen();
+        return data;
+    } catch (error) {
+        hideLoadingScreen();
+        showErrorScreen();
+        return null;
+    }
 }
 
 // Format phone number for tel: link
@@ -460,7 +513,8 @@ function applyLoadingScreenTranslations() {
 async function init() {
     try {
         applyLoadingScreenTranslations();
-        await getData();
+        const data = await getData();
+        if (!data) return; // Error screen is already shown; "Try again" will call retryLoad()
 
         // Apply language-specific UI labels
         applyStaticTranslations();
@@ -469,15 +523,8 @@ async function init() {
         initMobileMenu();
     } catch (error) {
         console.error('Error initializing page:', error);
-        // Show localized error message to user
-        const lang = (typeof LANG === 'string' ? LANG.toLowerCase() : 'pl');
-        const t = TRANSLATIONS[lang] || TRANSLATIONS.pl;
-        document.body.innerHTML = `
-      <div style="padding: 40px; text-align: center;">
-        <h1>${t.errorTitle}</h1>
-        <p>${t.errorMessage}</p>
-      </div>
-    `;
+        hideLoadingScreen();
+        showErrorScreen();
     }
 }
 
