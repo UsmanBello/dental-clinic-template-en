@@ -524,14 +524,12 @@ function applyLoadingScreenTranslations() {
 }
 
 // Initialize page
+var mainPageHadCachedData = false;
+
 async function init() {
     try {
-        applyLoadingScreenTranslations();
-        // Sync: read cache and show cached content immediately (no await), so no flash of default theme
-        const stored = getCachedFromStorage();
-        if (stored) {
-            renderData(stored);
-            hideLoadingScreen();
+        if (!mainPageHadCachedData) {
+            applyLoadingScreenTranslations();
         }
         const data = await getData();
         if (!data) return; // Error screen is already shown; "Try again" will call retryLoad()
@@ -552,6 +550,16 @@ async function init() {
 const isPrivacyPage = window.location.pathname.includes('privacy.html') ||
     window.location.pathname.endsWith('privacy.html') ||
     document.querySelector('#privacy-content');
+
+// Load all cached data as early as possible (when script runs), same as privacy page. Only on main page.
+if (!isPrivacyPage) {
+    var stored = getCachedFromStorage();
+    if (stored) {
+        mainPageHadCachedData = true;
+        renderData(stored);
+        hideLoadingScreen();
+    }
+}
 
 // Run when DOM is ready (only on main page, not privacy page)
 if (!isPrivacyPage) {

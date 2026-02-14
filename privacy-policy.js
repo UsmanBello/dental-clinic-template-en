@@ -100,27 +100,32 @@ function applyDataToPrivacyPage(data) {
     if (typeof initMobileMenu === 'function') initMobileMenu();
 }
 
-// Initialize privacy page
+// Run as soon as script loads (before init, before any API call). Script is at end of body so DOM is ready.
+var privacyPageHadCachedData = false;
+if (typeof getCachedFromStorage === 'function') {
+    var stored = getCachedFromStorage();
+    if (stored) {
+        privacyPageHadCachedData = true;
+        applyDataToPrivacyPage(stored);
+        if (typeof hideLoadingScreen === 'function') hideLoadingScreen();
+    }
+}
+
+// Initialize privacy page (fetch fresh data, then update UI)
 async function initPrivacyPage() {
     try {
-        // Sync: read from localStorage first (app.js uses same CACHE_KEY). If we have cache, show it immediately and hide loading.
-        const stored = (typeof getCachedFromStorage === 'function') ? getCachedFromStorage() : null;
-        if (stored) {
-            applyDataToPrivacyPage(stored);
-            if (typeof hideLoadingScreen === 'function') hideLoadingScreen();
-        } else {
-            // No cache: show loading screen (translations from app.js if available), then fetch
+        if (!privacyPageHadCachedData) {
             if (typeof applyLoadingScreenTranslations === 'function') applyLoadingScreenTranslations();
         }
 
-        // Then fetch fresh data and update (or keep showing cache if fetch fails)
+        // Fetch fresh data and update (or keep showing cache if fetch fails)
         let data;
         if (typeof fetchData === 'function') {
             try {
                 data = await fetchData();
             } catch (error) {
                 console.error('Error fetching data on privacy page:', error);
-                if (stored) return; // Already showing cached data
+                if (privacyPageHadCachedData) return; // Already showing cached data
                 data = getFallbackPrivacyData();
             }
         } else {
