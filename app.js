@@ -1,6 +1,6 @@
 // API Configuration
 // Supported languages (ISO 639-1): 'en' (English), 'pl' (Polish)
-const LANG = 'pl';
+const LANG = 'en';
 
 // Simple UI translations for hardcoded labels & messages
 const TRANSLATIONS = {
@@ -51,7 +51,7 @@ const TRANSLATIONS = {
         errorScreenTryAgain: 'Spróbuj ponownie',
     }
 };
-const API_BASE_URL = 'https://spreadsheet-cms-service-v2-99965753e5fb.herokuapp.com/api/dental-client-no-cache/brightsmile'; // Will be set when backend is ready
+const API_BASE_URL = 'https://spreadsheet-cms-service-v2-99965753e5fb.herokuapp.com/api/dental-client-no-cache/vine-dental'; // Will be set when backend is ready
 const USE_MOCK_DATA = false; // Set to false when ready to use real API
 // Mock API response (for testing)
 const mockApiResponse = {
@@ -160,30 +160,6 @@ function applyTheme(data) {
     }
 }
 
-// Apply theme from cache as soon as script runs (reduces flash of default brand color before DOMContentLoaded)
-(function applyThemeFromCacheEarly() {
-    try {
-        const raw = localStorage.getItem(CACHE_KEY);
-        if (!raw) return;
-        const data = JSON.parse(raw);
-        if (data?.theme?.brand_color) {
-            document.documentElement.style.setProperty('--primary', data.theme.brand_color);
-        }
-    } catch (e) { }
-})();
-
-// Populate all sections from data (shared for cache + fresh render)
-function renderData(data) {
-    applyTheme(data);
-    populateNavigation(data);
-    populateHero(data);
-    populateAbout(data);
-    populateServices(data);
-    populateContact(data);
-    populateContactHours(data);
-    populateFooter(data);
-}
-
 // Read cached data from localStorage (returns null if missing or invalid)
 function getCachedFromStorage() {
     try {
@@ -202,6 +178,24 @@ function setCachedInStorage(data) {
     } catch (e) {
         console.warn('Could not write cache to localStorage', e);
     }
+}
+
+// Apply theme from cache as soon as script runs (reduces brand color flash before DOMContentLoaded)
+(function () {
+    var d = getCachedFromStorage();
+    if (d?.theme?.brand_color) document.documentElement.style.setProperty('--primary', d.theme.brand_color);
+})();
+
+// Populate all sections from data (shared for cache + fresh render)
+function renderData(data) {
+    applyTheme(data);
+    populateNavigation(data);
+    populateHero(data);
+    populateAbout(data);
+    populateServices(data);
+    populateContact(data);
+    populateContactHours(data);
+    populateFooter(data);
 }
 
 // Hide the welcome loading screen (called once we have content to show)
@@ -551,21 +545,13 @@ const isPrivacyPage = window.location.pathname.includes('privacy.html') ||
     window.location.pathname.endsWith('privacy.html') ||
     document.querySelector('#privacy-content');
 
-// Load all cached data as early as possible (when script runs), same as privacy page. Only on main page.
 if (!isPrivacyPage) {
-    var stored = getCachedFromStorage();
+    const stored = getCachedFromStorage();
     if (stored) {
         mainPageHadCachedData = true;
         renderData(stored);
         hideLoadingScreen();
     }
-}
-
-// Run when DOM is ready (only on main page, not privacy page)
-if (!isPrivacyPage) {
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', init);
-    } else {
-        init();
-    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
 }

@@ -39,21 +39,17 @@ function populatePrivacyPolicy(data) {
     });
 }
 
-// Apply a data object to the privacy page (nav, footer, theme, policy). Used for both cached and fetched data.
+// Apply data to privacy page (nav, footer, theme, policy). Used for cached and fetched data.
 function applyDataToPrivacyPage(data) {
     const navBusinessNameEl = document.getElementById('nav-business-name');
     const footerBusinessNameEl = document.getElementById('footer-business-name');
     const yearEl = document.getElementById('footer-year');
     const logoMarkEl = document.getElementById('nav-logo-mark');
+    const lang = (typeof LANG === 'string' ? LANG.toLowerCase() : 'pl');
+    const t = (typeof TRANSLATIONS === 'object' && TRANSLATIONS[lang]) ? TRANSLATIONS[lang] : { brandPlaceholder: 'Business Name' };
+    const businessName = data.hero?.business_name || t.brandPlaceholder || 'Business Name';
 
-    const langForFallback = (typeof LANG === 'string' ? LANG.toLowerCase() : 'pl');
-    const tForFallback = (typeof TRANSLATIONS === 'object' && TRANSLATIONS[langForFallback])
-        ? TRANSLATIONS[langForFallback]
-        : { brandPlaceholder: 'Business Name' };
-    const brandPlaceholderFallback = tForFallback.brandPlaceholder || 'Business Name';
-    const businessName = data.hero?.business_name || brandPlaceholderFallback;
-
-    if (footerBusinessNameEl && data.hero) footerBusinessNameEl.textContent = data.hero.business_name || brandPlaceholderFallback;
+    if (footerBusinessNameEl && data.hero) footerBusinessNameEl.textContent = data.hero.business_name || t.brandPlaceholder || 'Business Name';
     if (yearEl) yearEl.textContent = new Date().getFullYear();
     const logoLinkEl = logoMarkEl ? logoMarkEl.closest('.logo') : null;
     if (logoMarkEl && businessName) {
@@ -79,31 +75,22 @@ function applyDataToPrivacyPage(data) {
     }
 
     if (typeof applyStaticTranslations === 'function') applyStaticTranslations();
-    const lang = (typeof LANG === 'string' ? LANG.toLowerCase() : 'pl');
     const sectionPl = document.getElementById('privacy-section-pl');
     const sectionEn = document.getElementById('privacy-section-en');
     if (sectionPl && sectionEn) {
-        if (lang === 'en') {
-            sectionPl.style.display = 'none';
-            sectionEn.style.display = 'block';
-        } else {
-            sectionPl.style.display = 'block';
-            sectionEn.style.display = 'none';
-        }
+        if (lang === 'en') { sectionPl.style.display = 'none'; sectionEn.style.display = 'block'; }
+        else { sectionPl.style.display = 'block'; sectionEn.style.display = 'none'; }
     }
-    if (typeof applyTheme === 'function') {
-        applyTheme(data);
-    } else if (data.theme?.brand_color) {
-        document.documentElement.style.setProperty('--primary', data.theme.brand_color);
-    }
+    if (typeof applyTheme === 'function') applyTheme(data);
+    else if (data.theme?.brand_color) document.documentElement.style.setProperty('--primary', data.theme.brand_color);
     populatePrivacyPolicy(data);
     if (typeof initMobileMenu === 'function') initMobileMenu();
 }
 
-// Run as soon as script loads (before init, before any API call). Script is at end of body so DOM is ready.
+// Run as soon as script loads (before init, before any API call). DOM ready (script at end of body).
 var privacyPageHadCachedData = false;
 if (typeof getCachedFromStorage === 'function') {
-    var stored = getCachedFromStorage();
+    const stored = getCachedFromStorage();
     if (stored) {
         privacyPageHadCachedData = true;
         applyDataToPrivacyPage(stored);
@@ -111,14 +98,10 @@ if (typeof getCachedFromStorage === 'function') {
     }
 }
 
-// Initialize privacy page (fetch fresh data, then update UI)
 async function initPrivacyPage() {
     try {
-        if (!privacyPageHadCachedData) {
-            if (typeof applyLoadingScreenTranslations === 'function') applyLoadingScreenTranslations();
-        }
+        if (!privacyPageHadCachedData && typeof applyLoadingScreenTranslations === 'function') applyLoadingScreenTranslations();
 
-        // Fetch fresh data and update (or keep showing cache if fetch fails)
         let data;
         if (typeof fetchData === 'function') {
             try {
